@@ -67,6 +67,7 @@ function enviar(res, status, cuerpo, tipo = 'application/json; charset=utf-8') {
 
 function aRespuestaDeError(e) {
   if (e instanceof ReglaError) return [e.status, e.message];
+  if (e instanceof URIError) return [400, 'URL inválida'];
   // Restricciones de la BD (R5/R6) que el flujo no alcanzó a validar antes.
   if (e.code === 'ERR_SQLITE_ERROR' && String(e.message).includes('constraint')) return [409, 'Conflicto con la agenda: box u horario ocupado'];
   if (e.code === 'ERR_SQLITE_ERROR' && String(e.message).includes('oferta')) return [409, e.message];

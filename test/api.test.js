@@ -99,3 +99,12 @@ test('GET / sirve el HTML; ruta desconocida → 404', async () => {
   assert.equal((await pedir('/api/nada')).status, 404);
   assert.equal((await pedir('/../package.json')).status, 404);
 });
+
+test('id no numérico en la URL → 404, no 500', async () => {
+  assert.equal((await pedir('/api/cupos/abc/candidatos')).status, 404);
+  assert.equal((await pedir('/api/ofertas/abc/respuesta', 'POST', { respuesta: 'rechaza', secretaria: 'Carla Muñoz' })).status, 404);
+});
+
+test('URL mal codificada → 400, no 500', async () => {
+  assert.equal((await pedir('/api/citas/%E0%A4%A/estado', 'POST', { estado: 'cancelada' })).status, 400);
+});

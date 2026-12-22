@@ -14,7 +14,7 @@ Requiere **Node 22.13 o superior** (usa `node:sqlite`, incluido en Node). **No h
 
 ```bash
 npm start        # http://localhost:3000
-npm test         # 51 pruebas con node:test
+npm test         # 53 pruebas con node:test
 ```
 
 - La base se crea en `data/noshow.db` y se carga desde los CSV en el primer arranque. Para empezar de cero:
