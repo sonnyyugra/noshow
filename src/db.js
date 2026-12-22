@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   ReglaError, contarInasistencias, esFechaHora, minutosEntre, validarTransicion, evaluarLiberacion,
-  clasificarCandidatos, seSolapan, UMBRAL_RIESGO,
+  clasificarCandidatos, seSolapan, UMBRAL_RIESGO, TRANSICIONES, MINUTOS_LIBERACION,
 } from './reglas.js';
 
 const RAIZ = join(import.meta.dirname, '..');
@@ -112,6 +112,11 @@ export function setAhora(db, ahora) {
   return ahora;
 }
 
+export function riesgoDe(inasistencias, pacienteId) {
+  const n = inasistencias.get(pacienteId) ?? 0;
+  return { inasistencias: n, riesgo: n >= UMBRAL_RIESGO };
+}
+
 // R7: inasistencias por paciente (historial + agenda) en la ventana de la fecha de referencia.
 export function inasistenciasPorPaciente(db, fechaRef) {
   const filas = db.prepare(`
@@ -202,7 +207,7 @@ export function candidatosCupo(db, cupoId) {
   const yaOfrecidos = new Set(db.prepare('SELECT paciente_id FROM ofertas WHERE cupo_id = ?').all(cupoId).map((o) => o.paciente_id));
   const r = clasificarCandidatos({ cupo, espera, citasPorPaciente: citasActivasPorPaciente(db), yaOfrecidos });
   const inas = inasistenciasPorPaciente(db, ahora.slice(0, 10));
-  const marcar = (p) => ({ ...p, inasistencias: inas.get(p.paciente_id) ?? 0, riesgo: (inas.get(p.paciente_id) ?? 0) >= UMBRAL_RIESGO });
+  const marcar = (p) => ({ ...p, ...riesgoDe(inas, p.paciente_id) });
   return { cupo: { ...cupo, estado: estadoVisible(cupo, ahora) }, candidatos: r.candidatos.map(marcar), excluidos: r.excluidos.map(marcar) };
 }
 
@@ -270,4 +275,53 @@ export function responder(db, ofertaId, respuesta, secretaria) {
     const siguiente = crearSiguienteOferta(db, cupo.id, secretaria, ahora);
     return { oferta: obtenerOferta(db, ofertaId), siguiente, cupo: obtenerCupo(db, cupo.id) };
   });
+}
+
+// ---------- Lecturas para la interfaz ----------
+
+const SQL_CITA = `SELECT c.*, e.nombre AS especialidad FROM citas c
+  LEFT JOIN especialidades e ON e.codigo = c.especialidad_codigo`;
+
+const inasistenciasAhora = (db) => inasistenciasPorPaciente(db, getAhora(db).slice(0, 10));
+
+export function agenda(db, fecha) {
+  const inas = inasistenciasAhora(db);
+  return db.prepare(`${SQL_CITA} WHERE substr(c.fecha_hora, 1, 10) = ?
+      ORDER BY c.fecha_hora, c.profesional_id, c.estado = 'cancelada' DESC`).all(fecha)
+    .map((c) => ({ ...c, ...riesgoDe(inas, c.paciente_id), siguientes: TRANSICIONES[c.estado] }));
+}
+
+export function listarCupos(db) {
+  const ahora = getAhora(db);
+  const ofertas = db.prepare('SELECT * FROM ofertas ORDER BY id').all();
+  return db.prepare(`${SQL_CUPO} ORDER BY c.fecha_hora, cu.id`).all()
+    .map((cu) => ({ ...cu, estado: estadoVisible(cu, ahora), ofertas: ofertas.filter((o) => o.cupo_id === cu.id) }));
+}
+
+// Citas futuras por confirmar o confirmadas: más inasistencias primero, luego sin confirmar, luego por hora.
+export function recordatorios(db) {
+  const inas = inasistenciasAhora(db);
+  const pendiente = (c) => (c.estado === 'agendada' ? 0 : 1);
+  return db.prepare(`${SQL_CITA} WHERE c.estado IN ('agendada', 'confirmada') AND c.fecha_hora > ?`).all(getAhora(db))
+    .map((c) => ({ ...c, ...riesgoDe(inas, c.paciente_id) }))
+    .sort((a, b) => b.inasistencias - a.inasistencias || pendiente(a) - pendiente(b) || a.fecha_hora.localeCompare(b.fecha_hora));
+}
+
+export function panel(db) {
+  const cupos = listarCupos(db);
+  const cuenta = (estado) => cupos.filter((c) => c.estado === estado).length;
+  const liberados = cupos.length;
+  const recuperados = cuenta('recuperado');
+  const canceladasTardias = db.prepare("SELECT fecha_hora, cancelada_en FROM citas WHERE estado = 'cancelada' AND cancelada_en IS NOT NULL")
+    .all().filter((c) => minutosEntre(c.cancelada_en, c.fecha_hora) < MINUTOS_LIBERACION).length;
+  const ofertas = db.prepare(`SELECT o.*, cu.cita_id, c.fecha_hora, c.box, e.nombre AS especialidad
+      FROM ofertas o JOIN cupos cu ON cu.id = o.cupo_id JOIN citas c ON c.cita_id = cu.cita_id
+      LEFT JOIN especialidades e ON e.codigo = c.especialidad_codigo ORDER BY o.id`).all();
+  return {
+    ahora: getAhora(db), liberados, recuperados,
+    tasaRecuperacion: liberados ? Math.round((recuperados * 100) / liberados) : 0,
+    agotados: cuenta('agotado'), vencidos: cuenta('vencido'), abiertos: cuenta('abierto'),
+    canceladasTardias, noAsistio: db.prepare("SELECT COUNT(*) AS n FROM citas WHERE estado = 'no_asistio'").get().n,
+    ofertas,
+  };
 }
