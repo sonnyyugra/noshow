@@ -26,6 +26,13 @@ export function validarTransicion(desde, hacia) {
 // ponytail: se interpreta como UTC solo para restar; nunca se muestra ni se convierte de zona.
 const aMs = (s) => Date.parse(s.replace(' ', 'T') + (s.length === 10 ? 'T00:00Z' : ':00Z'));
 
+// 'AAAA-MM-DD HH:MM' real (rechaza 2026-13-45 99:99 comparando ida y vuelta).
+export function esFechaHora(s) {
+  if (typeof s !== 'string' || s.length !== 16) return false;
+  const t = aMs(s);
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 16).replace('T', ' ') === s;
+}
+
 export function minutosEntre(desde, hasta) {
   return Math.round((aMs(hasta) - aMs(desde)) / 60000);
 }
