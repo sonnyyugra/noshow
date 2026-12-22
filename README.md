@@ -5,7 +5,7 @@ profesional y box, registra llegó / no asistió / canceló, y ofrece cada cupo 
 de la lista de espera, con un registro de ofertas que no se puede borrar. La jefa del centro tiene un panel
 con cupos liberados, recuperados, por qué se pierden horas y el historial de ofertas.
 
-**Demo:** _(URL de Render)_ — el plan gratuito duerme: el primer acceso tarda ~50 s. Cada despliegue o
+**Demo:** https://noshow-fl4c.onrender.com/ — el plan gratuito duerme: el primer acceso tarda ~50 s. Cada despliegue o
 reinicio vuelve a los datos originales.
 
 ## Cómo ejecutar
