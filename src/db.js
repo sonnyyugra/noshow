@@ -2,7 +2,10 @@
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ReglaError, contarInasistencias, esFechaHora, minutosEntre } from './reglas.js';
+import {
+  ReglaError, contarInasistencias, esFechaHora, minutosEntre, validarTransicion, evaluarLiberacion,
+  clasificarCandidatos, seSolapan, UMBRAL_RIESGO,
+} from './reglas.js';
 
 const RAIZ = join(import.meta.dirname, '..');
 export const AHORA_INICIAL = '2026-12-16 12:00';
@@ -120,4 +123,151 @@ export function inasistenciasPorPaciente(db, fechaRef) {
   const conteo = new Map();
   for (const [p, fs] of fechas) conteo.set(p, contarInasistencias(fs, fechaRef));
   return conteo;
+}
+
+// ---------- Operaciones: estados, cupos y ofertas ----------
+
+export const RESPUESTAS = ['acepta', 'rechaza', 'no_contesta'];
+const noExiste = (que, id) => new ReglaError(`No existe ${que} ${id}`, 404);
+
+function exigirSecretaria(secretaria) {
+  if (typeof secretaria !== 'string' || !secretaria.trim()) throw new ReglaError('Seleccione la secretaria', 400);
+}
+
+function obtenerCita(db, id) {
+  const c = db.prepare('SELECT * FROM citas WHERE cita_id = ?').get(id);
+  if (!c) throw noExiste('la cita', id);
+  return c;
+}
+
+const SQL_CUPO = `SELECT cu.*, c.fecha_hora, c.duracion_min, c.especialidad_codigo, c.centro_id, c.box,
+  c.profesional_id, c.paciente_id AS paciente_original, e.nombre AS especialidad
+  FROM cupos cu JOIN citas c ON c.cita_id = cu.cita_id LEFT JOIN especialidades e ON e.codigo = c.especialidad_codigo`;
+
+function obtenerCupo(db, id) {
+  const c = db.prepare(`${SQL_CUPO} WHERE cu.id = ?`).get(id);
+  if (!c) throw noExiste('el cupo', id);
+  return c;
+}
+
+const obtenerOferta = (db, id) => db.prepare('SELECT * FROM ofertas WHERE id = ?').get(id);
+
+// Un cupo abierto cuya hora ya llegó se muestra como vencido (no se guarda: depende del reloj).
+export function estadoVisible(cupo, ahora) {
+  return cupo.estado === 'abierto' && minutosEntre(ahora, cupo.fecha_hora) <= 0 ? 'vencido' : cupo.estado;
+}
+
+function exigirCupoAbierto(db, cupoId, ahora) {
+  const cupo = obtenerCupo(db, cupoId);
+  const estado = estadoVisible(cupo, ahora);
+  if (estado !== 'abierto') throw new ReglaError(`El cupo está ${estado}`);
+  return cupo;
+}
+
+// R1 + R2
+export function cambiarEstado(db, citaId, estado) {
+  return transaccion(db, () => {
+    const cita = obtenerCita(db, citaId);
+    validarTransicion(cita.estado, estado);
+    if (estado !== 'cancelada') {
+      db.prepare('UPDATE citas SET estado = ? WHERE cita_id = ?').run(estado, citaId);
+      return { cita: obtenerCita(db, citaId), cupo: null, liberacion: null };
+    }
+    const ahora = getAhora(db);
+    db.prepare('UPDATE citas SET estado = ?, cancelada_en = ? WHERE cita_id = ?').run(estado, ahora, citaId);
+    const liberacion = evaluarLiberacion(cita.fecha_hora, ahora);
+    let cupo = null;
+    if (liberacion.libera) {
+      const { lastInsertRowid } = db.prepare('INSERT INTO cupos (cita_id, liberado_en) VALUES (?, ?)').run(citaId, ahora);
+      cupo = obtenerCupo(db, lastInsertRowid);
+    }
+    return { cita: obtenerCita(db, citaId), cupo, liberacion };
+  });
+}
+
+function citasActivasPorPaciente(db) {
+  const porPaciente = {};
+  for (const c of db.prepare("SELECT cita_id, paciente_id, fecha_hora, duracion_min FROM citas WHERE estado <> 'cancelada'").all()) {
+    (porPaciente[c.paciente_id] ??= []).push(c);
+  }
+  return porPaciente;
+}
+
+// R3 + R4 desde la BD, con la marca de riesgo (R7) como dato informativo.
+export function candidatosCupo(db, cupoId) {
+  const cupo = obtenerCupo(db, cupoId);
+  const ahora = getAhora(db);
+  const espera = db.prepare("SELECT * FROM lista_espera WHERE estado = 'esperando' AND especialidad_codigo = ?")
+    .all(cupo.especialidad_codigo);
+  const yaOfrecidos = new Set(db.prepare('SELECT paciente_id FROM ofertas WHERE cupo_id = ?').all(cupoId).map((o) => o.paciente_id));
+  const r = clasificarCandidatos({ cupo, espera, citasPorPaciente: citasActivasPorPaciente(db), yaOfrecidos });
+  const inas = inasistenciasPorPaciente(db, ahora.slice(0, 10));
+  const marcar = (p) => ({ ...p, inasistencias: inas.get(p.paciente_id) ?? 0, riesgo: (inas.get(p.paciente_id) ?? 0) >= UMBRAL_RIESGO });
+  return { cupo: { ...cupo, estado: estadoVisible(cupo, ahora) }, candidatos: r.candidatos.map(marcar), excluidos: r.excluidos.map(marcar) };
+}
+
+// Crea la oferta pendiente al primer candidato; sin candidatos marca el cupo agotado y devuelve null.
+function crearSiguienteOferta(db, cupoId, secretaria, ahora) {
+  const [primero] = candidatosCupo(db, cupoId).candidatos;
+  if (!primero) {
+    db.prepare("UPDATE cupos SET estado = 'agotado' WHERE id = ?").run(cupoId);
+    return null;
+  }
+  const { lastInsertRowid } = db.prepare('INSERT INTO ofertas (cupo_id, paciente_id, ofrecida_en, secretaria) VALUES (?, ?, ?, ?)')
+    .run(cupoId, primero.paciente_id, ahora, secretaria.trim());
+  return obtenerOferta(db, lastInsertRowid);
+}
+
+export function ofrecer(db, cupoId, secretaria) {
+  exigirSecretaria(secretaria);
+  const ahora = getAhora(db);
+  exigirCupoAbierto(db, cupoId, ahora);
+  if (db.prepare('SELECT 1 FROM ofertas WHERE cupo_id = ? AND respuesta IS NULL').get(cupoId)) {
+    throw new ReglaError('El cupo ya tiene una oferta pendiente');
+  }
+  // Fuera de transacción a propósito: si no hay candidatos, el cupo queda agotado aunque se informe el error.
+  const oferta = crearSiguienteOferta(db, cupoId, secretaria, ahora);
+  if (!oferta) throw new ReglaError('Sin candidatos: el cupo queda agotado');
+  return oferta;
+}
+
+function siguienteCitaId(db) {
+  const { n } = db.prepare('SELECT MAX(CAST(substr(cita_id, 5) AS INTEGER)) AS n FROM citas').get();
+  return `CIT-${String(n + 1).padStart(4, '0')}`;
+}
+
+function aceptar(db, oferta, cupo, ahora) {
+  const entrada = db.prepare("SELECT 1 FROM lista_espera WHERE paciente_id = ? AND especialidad_codigo = ? AND estado = 'esperando'")
+    .get(oferta.paciente_id, cupo.especialidad_codigo);
+  if (!entrada) throw new ReglaError(`${oferta.paciente_id} ya no está en espera de ${cupo.especialidad}: registre rechazo o no contesta`);
+  const choque = (citasActivasPorPaciente(db)[oferta.paciente_id] ?? []).find((c) => seSolapan(c, cupo));
+  if (choque) throw new ReglaError(`${oferta.paciente_id} ya tiene ${choque.cita_id} a esa hora: registre rechazo o no contesta`);
+  db.prepare("UPDATE ofertas SET respuesta = 'acepta', respondida_en = ? WHERE id = ?").run(ahora, oferta.id);
+  const citaId = siguienteCitaId(db);
+  db.prepare(`INSERT INTO citas (cita_id, fecha_hora, duracion_min, profesional_id, box, especialidad_codigo,
+      tipo_consulta_codigo, paciente_id, tipo_identificador, estado, centro_id, origen_cupo_id)
+      VALUES (?, ?, ?, ?, ?, ?, 1, ?, 7, 'confirmada', ?, ?)`)
+    .run(citaId, cupo.fecha_hora, cupo.duracion_min, cupo.profesional_id, cupo.box, cupo.especialidad_codigo,
+      oferta.paciente_id, cupo.centro_id, cupo.id);
+  db.prepare("UPDATE lista_espera SET estado = 'agendado' WHERE paciente_id = ? AND especialidad_codigo = ?")
+    .run(oferta.paciente_id, cupo.especialidad_codigo);
+  db.prepare("UPDATE cupos SET estado = 'recuperado', cita_nueva_id = ? WHERE id = ?").run(citaId, cupo.id);
+  return { oferta: obtenerOferta(db, oferta.id), siguiente: null, cupo: obtenerCupo(db, cupo.id) };
+}
+
+// R5: registra la respuesta (una vez) y, si no acepta, pasa al siguiente candidato.
+export function responder(db, ofertaId, respuesta, secretaria) {
+  if (!RESPUESTAS.includes(respuesta)) throw new ReglaError(`Respuesta inválida: ${respuesta}`, 400);
+  exigirSecretaria(secretaria);
+  return transaccion(db, () => {
+    const oferta = obtenerOferta(db, ofertaId);
+    if (!oferta) throw noExiste('la oferta', ofertaId);
+    if (oferta.respuesta) throw new ReglaError('La oferta ya fue respondida');
+    const ahora = getAhora(db);
+    const cupo = exigirCupoAbierto(db, oferta.cupo_id, ahora);
+    if (respuesta === 'acepta') return aceptar(db, oferta, cupo, ahora);
+    db.prepare('UPDATE ofertas SET respuesta = ?, respondida_en = ? WHERE id = ?').run(respuesta, ahora, ofertaId);
+    const siguiente = crearSiguienteOferta(db, cupo.id, secretaria, ahora);
+    return { oferta: obtenerOferta(db, ofertaId), siguiente, cupo: obtenerCupo(db, cupo.id) };
+  });
 }
