@@ -1,2 +1,156 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>No-show</title></head><body></body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admisión No-show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fondo: #eef3f2;
+  --papel: #ffffff;
+  --tinta: #1d2b2a;
+  --tenue: #5a6b69;
+  --linea: #d3dddb;
+  --verde: #0f6b5c;
+  --verde-suave: #dcefe9;
+  --ambar: #8a4b00;
+  --ambar-suave: #fff0d4;
+  --rojo: #a3261e;
+  --rojo-suave: #fbe4e1;
+  --azul: #3d4f86;
+  --azul-suave: #e3e8f6;
+  --violeta: #5a3f99;
+  --violeta-suave: #ece5fa;
+  --radio: 6px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--fondo); color: var(--tinta);
+  font: 16px/1.45 "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+button, select, input { font: inherit; color: inherit; }
+button {
+  cursor: pointer; border: 1px solid var(--linea); background: var(--papel);
+  border-radius: var(--radio); padding: 4px 10px; min-height: 32px;
+}
+button:hover { border-color: var(--verde); }
+button.primario { background: var(--verde); border-color: var(--verde); color: #fff; font-weight: 700; }
+:focus-visible { outline: 3px solid #2b8fd6; outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+h1 { font-size: 1.15rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1rem; margin: 20px 0 8px; }
+p { margin: 4px 0; }
+.tenue { color: var(--tenue); }
+
+header {
+  background: var(--papel); border-bottom: 1px solid var(--linea);
+  padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center;
+}
+header .centro { flex: 1 1 260px; }
+header label { display: flex; gap: 6px; align-items: center; font-size: .95rem; }
+header select, header input { border: 1px solid var(--linea); border-radius: var(--radio); padding: 4px 6px; background: var(--papel); }
+.reloj { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+nav { display: flex; gap: 4px; padding: 12px 16px 0; overflow-x: auto; }
+nav button { border-radius: var(--radio) var(--radio) 0 0; border-bottom: none; background: transparent; padding: 8px 14px; white-space: nowrap; }
+nav button[aria-current="page"] { background: var(--papel); font-weight: 700; border-color: var(--linea); }
+.insignia { background: var(--verde); color: #fff; border-radius: 10px; padding: 0 7px; font-size: .8rem; margin-left: 6px; }
+
+main { background: var(--papel); border-top: 1px solid var(--linea); padding: 16px; min-height: 70vh; }
+#aviso:empty { display: none; }
+#aviso {
+  margin: 0 0 14px; padding: 10px 14px; border-radius: var(--radio); display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  background: var(--verde-suave); border-left: 4px solid var(--verde);
+}
+#aviso.error { background: var(--rojo-suave); border-color: var(--rojo); }
+#aviso.info { background: var(--azul-suave); border-color: var(--azul); }
+
+.dias { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.dias button[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
+.desliza { overflow-x: auto; border: 1px solid var(--linea); border-radius: var(--radio); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid var(--linea); }
+th { font-size: .9rem; background: #f6f9f8; }
+.agenda th, .agenda td { min-width: 170px; border-right: 1px solid var(--linea); }
+.agenda th:first-child, .agenda td:first-child { min-width: 64px; position: sticky; left: 0; background: #f6f9f8; font-weight: 700; z-index: 1; }
+.prof small { display: block; font-weight: 400; color: var(--tenue); }
+
+.cita { border-radius: var(--radio); padding: 6px 8px; border-left: 4px solid var(--linea); background: #f7f9f9; margin-bottom: 4px; }
+.cita .cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 6px; font-weight: 700; }
+.cita .cab span:first-child { white-space: nowrap; }
+.cita .id { font-size: .85rem; color: var(--tenue); }
+.cita .acciones { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.cita .acciones button { font-size: .85rem; min-height: 28px; padding: 2px 8px; }
+.e-agendada { border-left-color: var(--azul); }
+.e-confirmada { border-left-color: var(--verde); }
+.e-llego { border-left-color: var(--violeta); }
+.e-atendida { border-left-color: #8fb3ab; opacity: .8; }
+.e-cancelada { border-left-color: #b9c4c2; opacity: .65; }
+.e-cancelada .cab span:first-child { text-decoration: line-through; }
+.e-no_asistio { border-left-color: var(--rojo); }
+
+.chip { display: inline-block; font-size: .8rem; font-weight: 700; padding: 1px 8px; border-radius: 10px; background: var(--fondo); white-space: nowrap; }
+.c-agendada { background: var(--azul-suave); color: var(--azul); }
+.c-confirmada, .c-abierto { background: var(--verde-suave); color: var(--verde); }
+.c-llego { background: var(--violeta-suave); color: var(--violeta); }
+.c-no_asistio, .c-vencido, .c-agotado, .c-rechaza { background: var(--rojo-suave); color: var(--rojo); }
+.c-recuperado, .c-acepta { background: var(--verde); color: #fff; }
+.c-no_contesta, .c-pendiente { background: var(--ambar-suave); color: var(--ambar); }
+.riesgo { display: inline-block; margin-top: 4px; font-size: .82rem; font-weight: 700; color: var(--ambar); background: var(--ambar-suave); border-radius: 4px; padding: 1px 6px; }
+
+.cupos { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 20px; }
+.cupos > div { min-width: 0; }
+.lista-cupos { display: flex; flex-direction: column; gap: 6px; }
+.lista-cupos button { text-align: left; padding: 8px 10px; display: grid; gap: 2px; }
+.lista-cupos button[aria-pressed="true"] { border-color: var(--verde); box-shadow: inset 4px 0 0 var(--verde); }
+.llamar { margin: 14px 0; padding: 14px; border: 2px solid var(--verde); border-radius: var(--radio); display: grid; gap: 10px; }
+.llamar .botones { display: flex; gap: 8px; flex-wrap: wrap; }
+.turnos { list-style: none; padding: 0; margin: 0; counter-reset: turno; }
+.turnos li { counter-increment: turno; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+.turnos li::before { content: counter(turno); font-weight: 700; color: var(--tenue); text-align: right; }
+.fila-siguiente td { background: var(--verde-suave); }
+
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.indicador { border: 1px solid var(--linea); border-radius: var(--radio); padding: 12px; }
+.indicador strong { display: block; font-size: 2rem; line-height: 1.1; }
+.perdidas { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; max-width: 560px; margin: 0; }
+.perdidas dt { font-weight: 700; text-align: right; }
+.perdidas dd { margin: 0; }
+
+@media (max-width: 760px) {
+  .cupos { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="centro">
+    <h1>Admisión, Centro Médico Aurora Providencia</h1>
+    <p class="tenue">Datos ficticios. Agenda del 16 al 18 de diciembre de 2026.</p>
+  </div>
+  <label>Secretaria <select id="secretaria"></select></label>
+  <div class="reloj">
+    <label for="ahora">Hora actual</label>
+    <input id="ahora" type="datetime-local" step="60">
+    <button id="aplicar-hora">Cambiar hora</button>
+    <button id="mas30">+30 min</button>
+  </div>
+</header>
+<nav aria-label="Secciones">
+  <button data-vista="agenda">Agenda</button>
+  <button data-vista="cupos">Cupos liberados<span id="n-cupos"></span></button>
+  <button data-vista="recordatorios">Recordatorios</button>
+  <button data-vista="panel">Panel de la jefa</button>
+</nav>
+<main>
+  <div id="aviso" role="status" aria-live="polite"></div>
+  <div id="vista"></div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

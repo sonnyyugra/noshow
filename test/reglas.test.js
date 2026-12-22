@@ -62,6 +62,9 @@ test('CA1: orden por prioridad y antigüedad', () => {
   assert.deepEqual(candidatos.map(c => c.paciente_id), ej.CA1.esperado_orden);
   assert.equal(candidatos[0].posicion, 1);
   assert.match(candidatos[0].porQue, /Alta/);
+  assert.match(candidatos[0].porQue, /antes que PAC-014/);
+  assert.match(candidatos[1].porQue, /PAC-031 tiene prioridad Media/);
+  assert.match(candidatos[2].porQue, /Último/);
 });
 
 test('R4: otra especialidad no aparece ni como candidato ni como excluido', () => {

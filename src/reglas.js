@@ -70,17 +70,27 @@ function motivoExclusion(p, { cupo, citasPorPaciente, yaOfrecidos }) {
   return null;
 }
 
+// Explica la posición frente al siguiente de la lista.
+function porQue(p, siguiente) {
+  if (!siguiente) return `Prioridad ${p.prioridad}, espera desde ${p.fecha_ingreso}. Último de la lista`;
+  if (siguiente.prioridad !== p.prioridad) {
+    return `Prioridad ${p.prioridad}; ${siguiente.paciente_id} tiene prioridad ${siguiente.prioridad}`;
+  }
+  return `Prioridad ${p.prioridad}; ingresó antes que ${siguiente.paciente_id} (${p.fecha_ingreso} frente a ${siguiente.fecha_ingreso})`;
+}
+
 // R3 + R4: candidatos ordenados con su "por qué" y excluidos con motivo.
 export function clasificarCandidatos({ cupo, espera, citasPorPaciente, yaOfrecidos }) {
-  const candidatos = [];
+  const aptos = [];
   const excluidos = [];
   const ctx = { cupo, citasPorPaciente, yaOfrecidos };
   for (const p of [...espera].sort(compararEspera)) {
     if (p.especialidad_codigo !== cupo.especialidad_codigo) continue;
     const motivo = motivoExclusion(p, ctx);
     if (motivo) excluidos.push({ ...p, motivo });
-    else candidatos.push({ ...p, posicion: candidatos.length + 1, porQue: `Prioridad ${p.prioridad}, espera desde ${p.fecha_ingreso}` });
+    else aptos.push(p);
   }
+  const candidatos = aptos.map((p, i) => ({ ...p, posicion: i + 1, porQue: porQue(p, aptos[i + 1]) }));
   return { candidatos, excluidos };
 }
 
