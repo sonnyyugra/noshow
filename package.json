@@ -1,0 +1,12 @@
+{
+  "name": "noshow",
+  "version": "1.0.0",
+  "description": "No-show: cupos que no se pierden (agenda ambulatoria)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

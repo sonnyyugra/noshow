@@ -1,0 +1,154 @@
+cita_id,fecha_hora,duracion_min,profesional_id,box,especialidad,especialidad_codigo,tipo_consulta_codigo,paciente_id,tipo_identificador,estado
+CIT-0001,2026-12-16 09:00,30,PROF-01,B1,Cardiología,3,2,PAC-191,7,atendida
+CIT-0002,2026-12-16 09:00,30,PROF-02,B2,Cardiología,3,1,PAC-206,7,atendida
+CIT-0003,2026-12-16 09:00,30,PROF-03,B3,Traumatología,53,2,PAC-144,7,atendida
+CIT-0004,2026-12-16 09:00,30,PROF-04,B4,Traumatología,53,1,PAC-136,7,atendida
+CIT-0005,2026-12-16 09:00,30,PROF-05,B5,Dermatología,12,2,PAC-138,7,atendida
+CIT-0006,2026-12-16 09:00,30,PROF-06,B6,Gastroenterología,18,1,PAC-203,7,no_asistio
+CIT-0007,2026-12-16 09:00,30,PROF-07,B7,Medicina interna,30,2,PAC-156,7,atendida
+CIT-0008,2026-12-16 09:00,30,PROF-08,B8,Salud mental,48,1,PAC-202,7,atendida
+CIT-0009,2026-12-16 09:30,30,PROF-01,B1,Cardiología,3,2,PAC-168,7,no_asistio
+CIT-0010,2026-12-16 09:30,30,PROF-02,B2,Cardiología,3,2,PAC-235,7,atendida
+CIT-0011,2026-12-16 09:30,30,PROF-03,B3,Traumatología,53,1,PAC-155,7,atendida
+CIT-0012,2026-12-16 09:30,30,PROF-04,B4,Traumatología,53,1,PAC-178,7,atendida
+CIT-0013,2026-12-16 09:30,30,PROF-05,B5,Dermatología,12,1,PAC-115,7,no_asistio
+CIT-0014,2026-12-16 09:30,30,PROF-06,B6,Gastroenterología,18,2,PAC-194,7,atendida
+CIT-0015,2026-12-16 09:30,30,PROF-07,B7,Medicina interna,30,1,PAC-210,7,atendida
+CIT-0016,2026-12-16 09:30,30,PROF-08,B8,Salud mental,48,1,PAC-152,7,atendida
+CIT-0017,2026-12-16 10:00,30,PROF-01,B1,Cardiología,3,1,PAC-122,7,atendida
+CIT-0018,2026-12-16 10:00,30,PROF-02,B2,Cardiología,3,2,PAC-172,7,atendida
+CIT-0019,2026-12-16 10:00,30,PROF-03,B3,Traumatología,53,1,PAC-138,7,atendida
+CIT-0020,2026-12-16 10:00,30,PROF-04,B4,Traumatología,53,1,PAC-217,7,atendida
+CIT-0021,2026-12-16 10:00,30,PROF-05,B5,Dermatología,12,2,PAC-184,7,no_asistio
+CIT-0022,2026-12-16 10:00,30,PROF-06,B6,Gastroenterología,18,2,PAC-220,7,atendida
+CIT-0023,2026-12-16 10:00,30,PROF-07,B7,Medicina interna,30,2,PAC-134,7,atendida
+CIT-0024,2026-12-16 10:00,30,PROF-08,B8,Salud mental,48,2,PAC-222,7,atendida
+CIT-0025,2026-12-16 10:30,30,PROF-01,B1,Cardiología,3,1,PAC-193,7,atendida
+CIT-0026,2026-12-16 10:30,30,PROF-02,B2,Cardiología,3,2,PAC-239,7,no_asistio
+CIT-0027,2026-12-16 10:30,30,PROF-03,B3,Traumatología,53,1,PAC-178,7,atendida
+CIT-0028,2026-12-16 10:30,30,PROF-04,B4,Traumatología,53,2,PAC-220,7,atendida
+CIT-0029,2026-12-16 10:30,30,PROF-05,B5,Dermatología,12,1,PAC-188,7,atendida
+CIT-0030,2026-12-16 10:30,30,PROF-06,B6,Gastroenterología,18,2,PAC-181,7,no_asistio
+CIT-0031,2026-12-16 10:30,30,PROF-07,B7,Medicina interna,30,2,PAC-231,7,atendida
+CIT-0032,2026-12-16 10:30,30,PROF-08,B8,Salud mental,48,2,PAC-153,7,atendida
+CIT-0033,2026-12-16 11:00,30,PROF-01,B1,Cardiología,3,1,PAC-175,7,atendida
+CIT-0034,2026-12-16 11:00,30,PROF-02,B2,Cardiología,3,2,PAC-212,7,atendida
+CIT-0035,2026-12-16 11:00,30,PROF-03,B3,Traumatología,53,2,PAC-101,7,atendida
+CIT-0036,2026-12-16 11:00,30,PROF-04,B4,Traumatología,53,1,PAC-100,7,atendida
+CIT-0037,2026-12-16 11:00,30,PROF-05,B5,Dermatología,12,2,PAC-222,7,atendida
+CIT-0038,2026-12-16 11:00,30,PROF-06,B6,Gastroenterología,18,2,PAC-195,7,atendida
+CIT-0039,2026-12-16 11:00,30,PROF-07,B7,Medicina interna,30,2,PAC-114,7,no_asistio
+CIT-0040,2026-12-16 11:00,30,PROF-08,B8,Salud mental,48,1,PAC-211,7,atendida
+CIT-0041,2026-12-16 11:30,30,PROF-01,B1,Cardiología,3,1,PAC-188,7,atendida
+CIT-0042,2026-12-16 11:30,30,PROF-02,B2,Cardiología,3,2,PAC-236,7,atendida
+CIT-0043,2026-12-16 11:30,30,PROF-03,B3,Traumatología,53,1,PAC-103,7,atendida
+CIT-0044,2026-12-16 11:30,30,PROF-04,B4,Traumatología,53,2,PAC-229,7,atendida
+CIT-0045,2026-12-16 11:30,30,PROF-05,B5,Dermatología,12,2,PAC-190,7,no_asistio
+CIT-0046,2026-12-16 11:30,30,PROF-06,B6,Gastroenterología,18,2,PAC-127,7,atendida
+CIT-0047,2026-12-16 11:30,30,PROF-07,B7,Medicina interna,30,2,PAC-240,7,atendida
+CIT-0048,2026-12-16 11:30,30,PROF-08,B8,Salud mental,48,1,PAC-228,7,no_asistio
+CIT-0049,2026-12-16 14:00,30,PROF-01,B1,Cardiología,3,1,PAC-052,7,agendada
+CIT-0050,2026-12-16 14:30,30,PROF-01,B1,Cardiología,3,1,PAC-124,7,confirmada
+CIT-0051,2026-12-16 15:00,30,PROF-01,B1,Cardiología,3,2,PAC-206,7,confirmada
+CIT-0052,2026-12-17 09:00,30,PROF-01,B1,Cardiología,3,1,PAC-126,7,cancelada
+CIT-0053,2026-12-17 09:00,30,PROF-02,B2,Cardiología,3,1,PAC-111,7,agendada
+CIT-0054,2026-12-17 09:00,30,PROF-03,B3,Traumatología,53,2,PAC-209,7,agendada
+CIT-0055,2026-12-17 09:00,30,PROF-04,B4,Traumatología,53,2,PAC-213,7,confirmada
+CIT-0056,2026-12-17 09:00,30,PROF-05,B5,Dermatología,12,2,PAC-104,7,confirmada
+CIT-0057,2026-12-17 09:00,30,PROF-06,B6,Gastroenterología,18,1,PAC-176,7,confirmada
+CIT-0058,2026-12-17 09:00,30,PROF-07,B7,Medicina interna,30,1,PAC-148,7,confirmada
+CIT-0059,2026-12-17 09:00,30,PROF-08,B8,Salud mental,48,2,PAC-208,7,agendada
+CIT-0060,2026-12-17 09:30,30,PROF-01,B1,Cardiología,3,1,PAC-193,7,confirmada
+CIT-0061,2026-12-17 09:30,30,PROF-02,B2,Cardiología,3,2,PAC-221,7,agendada
+CIT-0062,2026-12-17 09:30,30,PROF-03,B3,Traumatología,53,2,PAC-144,7,confirmada
+CIT-0063,2026-12-17 09:30,30,PROF-04,B4,Traumatología,53,2,PAC-199,7,confirmada
+CIT-0064,2026-12-17 09:30,30,PROF-05,B5,Dermatología,12,2,PAC-100,7,confirmada
+CIT-0065,2026-12-17 09:30,30,PROF-06,B6,Gastroenterología,18,2,PAC-141,7,agendada
+CIT-0066,2026-12-17 09:30,30,PROF-07,B7,Medicina interna,30,2,PAC-158,7,confirmada
+CIT-0067,2026-12-17 09:30,30,PROF-08,B8,Salud mental,48,2,PAC-220,7,confirmada
+CIT-0068,2026-12-17 10:00,30,PROF-01,B1,Cardiología,3,1,PAC-200,7,confirmada
+CIT-0069,2026-12-17 10:00,30,PROF-02,B2,Cardiología,3,1,PAC-166,7,agendada
+CIT-0070,2026-12-17 10:00,30,PROF-03,B3,Traumatología,53,1,PAC-161,7,confirmada
+CIT-0071,2026-12-17 10:00,30,PROF-04,B4,Traumatología,53,2,PAC-139,7,confirmada
+CIT-0072,2026-12-17 10:00,30,PROF-05,B5,Dermatología,12,1,PAC-128,7,agendada
+CIT-0073,2026-12-17 10:00,30,PROF-06,B6,Gastroenterología,18,1,PAC-145,7,agendada
+CIT-0074,2026-12-17 10:00,30,PROF-07,B7,Medicina interna,30,2,PAC-203,7,agendada
+CIT-0075,2026-12-17 10:00,30,PROF-08,B8,Salud mental,48,2,PAC-199,7,confirmada
+CIT-0076,2026-12-17 10:30,30,PROF-01,B1,Cardiología,3,2,PAC-144,7,agendada
+CIT-0077,2026-12-17 10:30,30,PROF-02,B2,Cardiología,3,2,PAC-108,7,agendada
+CIT-0078,2026-12-17 10:30,30,PROF-03,B3,Traumatología,53,2,PAC-213,7,agendada
+CIT-0079,2026-12-17 10:30,30,PROF-04,B4,Traumatología,53,2,PAC-158,7,confirmada
+CIT-0080,2026-12-17 10:30,30,PROF-05,B5,Dermatología,12,2,PAC-210,7,agendada
+CIT-0081,2026-12-17 10:30,30,PROF-06,B6,Gastroenterología,18,2,PAC-202,7,confirmada
+CIT-0082,2026-12-17 10:30,30,PROF-07,B7,Medicina interna,30,2,PAC-194,7,confirmada
+CIT-0083,2026-12-17 10:30,30,PROF-08,B8,Salud mental,48,1,PAC-125,7,confirmada
+CIT-0084,2026-12-17 11:00,30,PROF-01,B1,Cardiología,3,1,PAC-199,7,confirmada
+CIT-0085,2026-12-17 11:00,30,PROF-02,B2,Cardiología,3,1,PAC-112,7,confirmada
+CIT-0086,2026-12-17 11:00,30,PROF-03,B3,Traumatología,53,2,PAC-060,7,confirmada
+CIT-0087,2026-12-17 11:00,30,PROF-04,B4,Traumatología,53,1,PAC-212,7,confirmada
+CIT-0088,2026-12-17 11:00,30,PROF-05,B5,Dermatología,12,2,PAC-201,7,confirmada
+CIT-0089,2026-12-17 11:00,30,PROF-06,B6,Gastroenterología,18,2,PAC-110,7,confirmada
+CIT-0090,2026-12-17 11:00,30,PROF-07,B7,Medicina interna,30,2,PAC-113,7,confirmada
+CIT-0091,2026-12-17 11:00,30,PROF-08,B8,Salud mental,48,2,PAC-153,7,agendada
+CIT-0092,2026-12-17 11:30,30,PROF-01,B1,Cardiología,3,2,PAC-160,7,cancelada
+CIT-0093,2026-12-17 11:30,30,PROF-02,B2,Cardiología,3,2,PAC-170,7,confirmada
+CIT-0094,2026-12-17 11:30,30,PROF-03,B3,Traumatología,53,1,PAC-219,7,agendada
+CIT-0095,2026-12-17 11:30,30,PROF-04,B4,Traumatología,53,2,PAC-131,7,confirmada
+CIT-0096,2026-12-17 11:30,30,PROF-05,B5,Dermatología,12,2,PAC-139,7,agendada
+CIT-0097,2026-12-17 11:30,30,PROF-06,B6,Gastroenterología,18,2,PAC-140,7,cancelada
+CIT-0098,2026-12-17 11:30,30,PROF-07,B7,Medicina interna,30,1,PAC-161,7,agendada
+CIT-0099,2026-12-17 11:30,30,PROF-08,B8,Salud mental,48,1,PAC-125,7,agendada
+CIT-0100,2026-12-17 14:00,30,PROF-01,B1,Cardiología,3,2,PAC-105,7,confirmada
+CIT-0101,2026-12-17 14:30,30,PROF-01,B1,Cardiología,3,2,PAC-207,7,confirmada
+CIT-0102,2026-12-17 15:00,30,PROF-01,B1,Cardiología,3,2,PAC-122,7,agendada
+CIT-0103,2026-12-18 09:00,30,PROF-01,B1,Cardiología,3,1,PAC-213,7,agendada
+CIT-0104,2026-12-18 09:00,30,PROF-02,B2,Cardiología,3,1,PAC-219,7,confirmada
+CIT-0105,2026-12-18 09:00,30,PROF-03,B3,Traumatología,53,2,PAC-228,7,confirmada
+CIT-0106,2026-12-18 09:00,30,PROF-04,B4,Traumatología,53,1,PAC-124,7,confirmada
+CIT-0107,2026-12-18 09:00,30,PROF-05,B5,Dermatología,12,1,PAC-173,7,confirmada
+CIT-0108,2026-12-18 09:00,30,PROF-06,B6,Gastroenterología,18,2,PAC-130,7,confirmada
+CIT-0109,2026-12-18 09:00,30,PROF-07,B7,Medicina interna,30,1,PAC-240,7,confirmada
+CIT-0110,2026-12-18 09:00,30,PROF-08,B8,Salud mental,48,2,PAC-216,7,confirmada
+CIT-0111,2026-12-18 09:30,30,PROF-01,B1,Cardiología,3,2,PAC-101,7,agendada
+CIT-0112,2026-12-18 09:30,30,PROF-02,B2,Cardiología,3,2,PAC-125,7,agendada
+CIT-0113,2026-12-18 09:30,30,PROF-03,B3,Traumatología,53,1,PAC-114,7,confirmada
+CIT-0114,2026-12-18 09:30,30,PROF-04,B4,Traumatología,53,1,PAC-180,7,agendada
+CIT-0115,2026-12-18 09:30,30,PROF-05,B5,Dermatología,12,2,PAC-161,7,confirmada
+CIT-0116,2026-12-18 09:30,30,PROF-06,B6,Gastroenterología,18,2,PAC-230,7,agendada
+CIT-0117,2026-12-18 09:30,30,PROF-07,B7,Medicina interna,30,2,PAC-194,7,confirmada
+CIT-0118,2026-12-18 09:30,30,PROF-08,B8,Salud mental,48,2,PAC-105,7,confirmada
+CIT-0119,2026-12-18 10:00,30,PROF-01,B1,Cardiología,3,2,PAC-130,7,confirmada
+CIT-0120,2026-12-18 10:00,30,PROF-02,B2,Cardiología,3,2,PAC-194,7,confirmada
+CIT-0121,2026-12-18 10:00,30,PROF-03,B3,Traumatología,53,2,PAC-202,7,agendada
+CIT-0122,2026-12-18 10:00,30,PROF-04,B4,Traumatología,53,1,PAC-206,7,confirmada
+CIT-0123,2026-12-18 10:00,30,PROF-05,B5,Dermatología,12,1,PAC-203,7,confirmada
+CIT-0124,2026-12-18 10:00,30,PROF-06,B6,Gastroenterología,18,1,PAC-124,7,confirmada
+CIT-0125,2026-12-18 10:00,30,PROF-07,B7,Medicina interna,30,2,PAC-142,7,agendada
+CIT-0126,2026-12-18 10:00,30,PROF-08,B8,Salud mental,48,2,PAC-238,7,confirmada
+CIT-0127,2026-12-18 10:30,30,PROF-01,B1,Cardiología,3,2,PAC-208,7,confirmada
+CIT-0128,2026-12-18 10:30,30,PROF-02,B2,Cardiología,3,1,PAC-105,7,confirmada
+CIT-0129,2026-12-18 10:30,30,PROF-03,B3,Traumatología,53,2,PAC-150,7,confirmada
+CIT-0130,2026-12-18 10:30,30,PROF-04,B4,Traumatología,53,2,PAC-196,7,confirmada
+CIT-0131,2026-12-18 10:30,30,PROF-05,B5,Dermatología,12,2,PAC-236,7,agendada
+CIT-0132,2026-12-18 10:30,30,PROF-06,B6,Gastroenterología,18,1,PAC-173,7,confirmada
+CIT-0133,2026-12-18 10:30,30,PROF-07,B7,Medicina interna,30,2,PAC-218,7,confirmada
+CIT-0134,2026-12-18 10:30,30,PROF-08,B8,Salud mental,48,1,PAC-194,7,agendada
+CIT-0135,2026-12-18 11:00,30,PROF-01,B1,Cardiología,3,1,PAC-173,7,agendada
+CIT-0136,2026-12-18 11:00,30,PROF-02,B2,Cardiología,3,1,PAC-150,7,confirmada
+CIT-0137,2026-12-18 11:00,30,PROF-03,B3,Traumatología,53,1,PAC-139,7,agendada
+CIT-0138,2026-12-18 11:00,30,PROF-04,B4,Traumatología,53,2,PAC-148,7,agendada
+CIT-0139,2026-12-18 11:00,30,PROF-05,B5,Dermatología,12,2,PAC-166,7,agendada
+CIT-0140,2026-12-18 11:00,30,PROF-06,B6,Gastroenterología,18,2,PAC-145,7,agendada
+CIT-0141,2026-12-18 11:00,30,PROF-07,B7,Medicina interna,30,2,PAC-164,7,confirmada
+CIT-0142,2026-12-18 11:00,30,PROF-08,B8,Salud mental,48,2,PAC-230,7,confirmada
+CIT-0143,2026-12-18 11:30,30,PROF-01,B1,Cardiología,3,2,PAC-202,7,agendada
+CIT-0144,2026-12-18 11:30,30,PROF-02,B2,Cardiología,3,2,PAC-119,7,confirmada
+CIT-0145,2026-12-18 11:30,30,PROF-03,B3,Traumatología,53,2,PAC-105,7,confirmada
+CIT-0146,2026-12-18 11:30,30,PROF-04,B4,Traumatología,53,2,PAC-100,7,cancelada
+CIT-0147,2026-12-18 11:30,30,PROF-05,B5,Dermatología,12,2,PAC-231,7,confirmada
+CIT-0148,2026-12-18 11:30,30,PROF-06,B6,Gastroenterología,18,1,PAC-226,7,cancelada
+CIT-0149,2026-12-18 11:30,30,PROF-07,B7,Medicina interna,30,2,PAC-106,7,confirmada
+CIT-0150,2026-12-18 11:30,30,PROF-08,B8,Salud mental,48,2,PAC-142,7,confirmada
+CIT-0151,2026-12-18 14:00,30,PROF-01,B1,Cardiología,3,2,PAC-198,7,agendada
+CIT-0152,2026-12-18 14:30,30,PROF-01,B1,Cardiología,3,2,PAC-188,7,agendada
+CIT-0153,2026-12-18 15:00,30,PROF-01,B1,Cardiología,3,2,PAC-151,7,agendada

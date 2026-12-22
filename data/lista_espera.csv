@@ -1,0 +1,41 @@
+paciente_id,tipo_identificador,especialidad,especialidad_codigo,prioridad,fecha_ingreso,centro_id
+PAC-048,7,Traumatología,53,Baja,2026-11-16,CEN-01
+PAC-038,7,Traumatología,53,Alta,2026-11-26,CEN-01
+PAC-053,7,Traumatología,53,Baja,2026-11-22,CEN-01
+PAC-036,7,Cardiología,3,Baja,2026-09-11,CEN-01
+PAC-043,7,Traumatología,53,Baja,2026-10-18,CEN-01
+PAC-051,7,Salud mental,48,Media,2026-10-11,CEN-01
+PAC-070,7,Cardiología,3,Alta,2026-10-15,CEN-02
+PAC-057,7,Traumatología,53,Media,2026-09-27,CEN-01
+PAC-016,7,Salud mental,48,Baja,2026-12-05,CEN-01
+PAC-063,7,Gastroenterología,18,Baja,2026-10-30,CEN-01
+PAC-056,7,Dermatología,12,Media,2026-10-01,CEN-01
+PAC-010,7,Gastroenterología,18,Baja,2026-10-14,CEN-01
+PAC-061,7,Dermatología,12,Alta,2026-11-30,CEN-01
+PAC-065,7,Medicina interna,30,Media,2026-11-24,CEN-01
+PAC-068,7,Salud mental,48,Media,2026-11-03,CEN-01
+PAC-007,7,Cardiología,3,Baja,2026-10-12,CEN-01
+PAC-011,7,Salud mental,48,Alta,2026-12-03,CEN-01
+PAC-013,7,Traumatología,53,Alta,2026-10-11,CEN-01
+PAC-060,7,Dermatología,12,Alta,2026-11-24,CEN-01
+PAC-032,7,Gastroenterología,18,Alta,2026-11-10,CEN-01
+PAC-042,7,Cardiología,3,Media,2026-11-22,CEN-01
+PAC-009,7,Salud mental,48,Media,2026-09-11,CEN-01
+PAC-018,7,Medicina interna,30,Media,2026-11-03,CEN-02
+PAC-001,7,Medicina interna,30,Baja,2026-09-26,CEN-01
+PAC-021,7,Salud mental,48,Alta,2026-11-07,CEN-01
+PAC-069,7,Gastroenterología,18,Media,2026-09-07,CEN-01
+PAC-026,7,Traumatología,53,Media,2026-10-13,CEN-01
+PAC-014,7,Cardiología,3,Alta,2026-12-01,CEN-01
+PAC-002,7,Cardiología,3,Media,2026-12-04,CEN-01
+PAC-055,7,Gastroenterología,18,Media,2026-11-11,CEN-01
+PAC-031,7,Cardiología,3,Media,2026-11-20,CEN-01
+PAC-017,7,Cardiología,3,Media,2026-11-30,CEN-01
+PAC-037,7,Traumatología,53,Baja,2026-10-22,CEN-01
+PAC-003,7,Dermatología,12,Media,2026-12-07,CEN-01
+PAC-022,7,Cardiología,3,Alta,2026-11-28,CEN-01
+PAC-067,7,Cardiología,3,Media,2026-11-28,CEN-01
+PAC-028,7,Salud mental,48,Baja,2026-10-23,CEN-01
+PAC-040,7,Gastroenterología,18,Baja,2026-11-29,CEN-01
+PAC-020,7,Gastroenterología,18,Media,2026-09-14,CEN-01
+PAC-033,7,Dermatología,12,Media,2026-11-01,CEN-01

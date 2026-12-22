@@ -1,0 +1,77 @@
+{
+  "fecha_referencia": "2026-12-16",
+  "nota": "Casos de los criterios de aceptación y su resultado esperado. Úsalos como pruebas.",
+  "CA1": {
+    "cupo": {
+      "especialidad": "Cardiología",
+      "centro_id": "CEN-01",
+      "inicio": "2026-12-17 10:00"
+    },
+    "lista_espera": [
+      {
+        "paciente_id": "PAC-014",
+        "prioridad": "Alta",
+        "fecha_ingreso": "2026-12-01"
+      },
+      {
+        "paciente_id": "PAC-022",
+        "prioridad": "Alta",
+        "fecha_ingreso": "2026-11-28"
+      },
+      {
+        "paciente_id": "PAC-031",
+        "prioridad": "Media",
+        "fecha_ingreso": "2026-11-20"
+      }
+    ],
+    "esperado_orden": [
+      "PAC-022",
+      "PAC-014",
+      "PAC-031"
+    ]
+  },
+  "CA2": {
+    "ofertas": [
+      {
+        "paciente_id": "PAC-022",
+        "respuesta": "rechaza"
+      }
+    ],
+    "esperado_siguiente": "PAC-014",
+    "esperado_ofertas_registradas": 2
+  },
+  "CA3": {
+    "cita_inicio": "2026-12-17 10:00",
+    "cancelada_en": "2026-12-17 09:30",
+    "esperado_cupo_liberado": false
+  },
+  "CA4": {
+    "estado_actual": "atendida",
+    "intento": "no_asistio",
+    "esperado": "rechazado"
+  },
+  "CA5": {
+    "paciente_id": "PAC-052",
+    "fecha_referencia": "2026-12-16",
+    "esperado_riesgo_inasistencia": true,
+    "inasistencias_en_historial": [
+      "2026-10-05",
+      "2026-11-20"
+    ]
+  },
+  "ejemplos_adicionales_con_los_archivos": {
+    "cupo_cardiologia": {
+      "cita_id": "CIT-0068",
+      "si_se_cancela_antes_de": "2026-12-17 09:00",
+      "esperado_primero": "PAC-022",
+      "esperado_segundo": "PAC-014",
+      "nota": "PAC-070 espera Cardiología pero en otro centro (CEN-02): no corresponde ofrecerle este cupo."
+    },
+    "cupo_dermatologia": {
+      "cita_id": "CIT-0088",
+      "si_se_cancela_antes_de": "2026-12-17 10:00",
+      "esperado_primero": "PAC-061",
+      "nota": "PAC-060 tiene mayor prioridad pero ya tiene la cita CIT-0086 a la misma hora: se salta."
+    }
+  }
+}

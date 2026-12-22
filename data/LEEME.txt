@@ -1,0 +1,10 @@
+DATOS 100 % FICTICIOS. No corresponden a personas, pacientes, notas ni registros reales.
+Problema 1: No-show, cupos que no se pierden. Fecha de referencia: 16-12-2026 12:00 (las citas anteriores ya ocurrieron).
+
+agenda.csv: citas de 3 días (16 al 18-12) de un centro médico ficticio (CEN-01), 8 profesionales y 8 boxes. Estados: agendada, confirmada, llego, atendida, cancelada, no_asistio. especialidad_codigo y tipo_consulta_codigo son códigos de la Norma Técnica N°231 (ver CODIGOS_N231.md). tipo_identificador 7 = número de historia clínica (los PAC-### son inventados).
+centros.csv: los dos centros ficticios, con código DEIS inventado, región y comuna.
+lista_espera.csv: personas esperando una especialidad. prioridad: Alta, Media, Baja. centro_id: solo se puede ofrecer un cupo de su mismo centro.
+historial_asistencia.csv: asistencia de los últimos 6 meses. estado_final: asistio, no_asistio, cancelada.
+ejemplos_aceptacion.json: los casos de los criterios de aceptación con su resultado esperado, y dos ejemplos adicionales con estos archivos.
+CODIGOS_N231.md y codigos_n231/: listas oficiales usadas, copiadas sin cambios.
+Los códigos PAC-### y CIT-#### son inventados.
